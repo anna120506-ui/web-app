@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Киноколлекция</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!-- ===== БОКОВОЕ МЕНЮ ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-text">КИНО<span class="orange-text">КОЛЛЕКЦИЯ</span></span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active" data-page="main">
+                <span class="sidebar-icon">🏠</span>
+                <span class="sidebar-label">Главная</span>
+            </a>
+            <a href="#" class="sidebar-link" data-page="cinema">
+                <span class="sidebar-icon">🎥</span>
+                <span class="sidebar-label">Онлайн-кинотеатр</span>
+            </a>
+            <a href="#" class="sidebar-link" data-page="films">
+                <span class="sidebar-icon">🎬</span>
+                <span class="sidebar-label">Фильмы</span>
+            </a>
+            <a href="#" class="sidebar-link" data-page="series">
+                <span class="sidebar-icon">📺</span>
+                <span class="sidebar-label">Сериалы</span>
+            </a>
+            <a href="#" class="sidebar-link" data-page="tv">
+                <span class="sidebar-icon">📡</span>
+                <span class="sidebar-label">Телеканалы</span>
+            </a>
+            <a href="#" class="sidebar-link" data-page="sport">
+                <span class="sidebar-icon">⚽</span>
+                <span class="sidebar-label">Спорт</span>
+            </a>
+            <a href="#" class="sidebar-link" data-page="tickets">
+                <span class="sidebar-icon">🎫</span>
+                <span class="sidebar-label">Билеты в кино</span>
+            </a>
+            <a href="#" class="sidebar-link" data-page="media">
+                <span class="sidebar-icon">📰</span>
+                <span class="sidebar-label">Медиа</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ===== КНОПКА БУРГЕР ===== -->
+    <button class="burger-btn" id="burger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <div class="main-content">
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+        <header id="main-header">
+            <div class="container header-content">
+                <div class="header-left">
+                    <button class="burger-btn-mobile" id="burger-btn-mobile">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <div class="header-search">
+                    <input type="text" id="search-input" placeholder="Поиск фильмов, сериалов, персон..." />
+                </div>
+                <div class="header-actions" id="header-actions">
+                    <span id="user-name-display"></span>
+                    <button class="btn btn-secondary" id="logout-btn" style="display:none;">Выйти</button>
+                    <button class="btn btn-primary" id="login-btn">Войти</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+                <!-- ===== ГЛАВНАЯ СТРАНИЦА ===== -->
+                <div id="main-page">
+                    <section class="filter-section">
+                        <div class="filter-bar">
+                            <div class="filter-controls">
+                                <select id="filter-type">
+                                    <option value="all">Все разделы</option>
+                                    <option value="film">🎬 Фильмы</option>
+                                    <option value="series">📺 Сериалы</option>
+                                </select>
+                                <select id="filter-status">
+                                    <option value="all">Все статусы</option>
+                                    <option value="watched">Просмотрено</option>
+                                    <option value="favorite">В избранном</option>
+                                </select>
+                                <select id="filter-genre">
+                                    <option value="all">Все жанры</option>
+                                    <option value="Боевик">Боевик</option>
+                                    <option value="Драма">Драма</option>
+                                    <option value="Комедия">Комедия</option>
+                                    <option value="Фантастика">Фантастика</option>
+                                    <option value="Триллер">Триллер</option>
+                                    <option value="Ужасы">Ужасы</option>
+                                    <option value="Мелодрама">Мелодрама</option>
+                                    <option value="Детектив">Детектив</option>
+                                    <option value="Анимация">Анимация</option>
+                                    <option value="Приключения">Приключения</option>
+                                    <option value="Криминал">Криминал</option>
+                                    <option value="Исторический">Исторический</option>
+                                    <option value="Фэнтези">Фэнтези</option>
+                                    <option value="Биографический">Биографический</option>
+                                </select>
+                                <select id="filter-year">
+                                    <option value="all">Все годы</option>
+                                    <option value="2020-2026">2020-2026</option>
+                                    <option value="2010-2019">2010-2019</option>
+                                    <option value="2000-2009">2000-2009</option>
+                                    <option value="1990-1999">1990-1999</option>
+                                    <option value="1980-1989">1980-1989</option>
+                                    <option value="1970-1979">1970-1979</option>
+                                    <option value="1960-1969">1960-1969</option>
+                                    <option value="1950-1959">1950-1959</option>
+                                </select>
+                                <select id="filter-country">
+                                    <option value="all">Все страны</option>
+                                    <option value="США">США</option>
+                                    <option value="Великобритания">Великобритания</option>
+                                    <option value="Россия">Россия</option>
+                                </select>
+                                <select id="sort-by">
+                                    <option value="title">По названию</option>
+                                    <option value="year" selected>По году</option>
+                                    <option value="rating">По рейтингу</option>
+                                </select>
+                                <button class="btn btn-secondary" id="clear-filters">Сбросить</button>
+                            </div>
+                        </div>
+                        <div class="stats">
+                            <span>Всего: <strong id="total-count">0</strong></span>
+                            <span>Фильмов: <strong id="films-count">0</strong></span>
+                            <span>Сериалов: <strong id="series-count">0</strong></span>
+                            <span>Посмотрено: <strong id="watched-count">0</strong></span>
+                            <span>В избранном: <strong id="want-count">0</strong></span>
+                        </div>
+                    </section>
+
+                    <section class="movies-grid" id="movies-grid"></section>
+
+                    <div class="empty-state" id="empty-state" style="display: none;">
+                        <span class="empty-icon">🎥</span>
+                        <h3>Здесь пока ничего нет</h3>
+                        <p>Коллекция пуста или фильтры не дали результатов</p>
+                    </div>
+                </div>
+
+                <!-- ===== СТРАНИЦА ДЕТАЛЕЙ ===== -->
+                <div id="detail-page" style="display: none;">
+                    <button class="btn btn-secondary" id="back-to-main">← Назад к списку</button>
+                    <div id="movie-detail"></div>
+                    <div id="recommendations" style="margin-top: 40px; display: none;">
+                        <h2 class="recommendations-title">🎬 Вам также понравится</h2>
+                        <div class="movies-grid recommendations-grid" id="recommendations-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 Киноколлекция</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== МОДАЛКИ ===== -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Вход / Регистрация</h2>
+                <button class="modal-close" id="login-modal-close">&times;</button>
+            </div>
+            <form id="login-form" class="modal-body">
+                <div class="form-group">
+                    <label for="login-username">Имя пользователя</label>
+                    <input type="text" id="login-username" placeholder="Введите имя" required />
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите пароль" required />
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="login-modal-cancel">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Войти / Зарегистрироваться</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="rating-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Оценить фильм</h2>
+                <button class="modal-close" id="rating-modal-close">&times;</button>
+            </div>
+            <div id="rating-modal-body" class="modal-body">
+                <div class="form-group">
+                    <label>Ваша оценка</label>
+                    <div class="rating-stars" id="rating-stars">
+                        <span data-value="1" class="star">★</span>
+                        <span data-value="2" class="star">★</span>
+                        <span data-value="3" class="star">★</span>
+                        <span data-value="4" class="star">★</span>
+                        <span data-value="5" class="star">★</span>
+                        <span data-value="6" class="star">★</span>
+                        <span data-value="7" class="star">★</span>
+                        <span data-value="8" class="star">★</span>
+                        <span data-value="9" class="star">★</span>
+                        <span data-value="10" class="star">★</span>
+                    </div>
+                    <span id="rating-value-display" style="color:#ff5a00;font-size:24px;font-weight:800;margin-left:4px;">0</span>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="rating-modal-cancel">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="rating-modal-save">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="review-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Оставить отзыв</h2>
+                <button class="modal-close" id="review-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="review-form">
+                    <div class="form-group">
+                        <label for="review-text">Ваш отзыв</label>
+                        <textarea id="review-text" rows="5" placeholder="Поделитесь своими впечатлениями о фильме или сериале..." required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="review-modal-cancel">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
